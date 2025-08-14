@@ -1,9 +1,10 @@
 const express = require('express');
 const { MongoClient } = require('mongodb');
-require('dotenv').config(); // Load environment variables from .env file
+require('dotenv').config();
 
 const app = express();
-const port = process.env.PORT || 3000; // Use Cyclic's assigned port
+const port = process.env.PORT || 3000;
+const host = process.env.HOST || '127.0.0.1'; // Use 127.0.0.1 locally, overridden by Cyclic
 
 // MongoDB connection setup
 const uri = process.env.MONGODB_URI || 'mongodb+srv://tdfcrishabh12345:35ZK0B2mVrHb4eyc@cluster0.9ypy1hi.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
@@ -64,8 +65,8 @@ app.post('/sendStatus', async (req, res) => {
 // Start the server
 async function startServer() {
   await connectMongo();
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Server running at http://0.0.0.0:${port}`);
+  app.listen(port, host, () => {
+    console.log(`Server running at http://${host}:${port}`);
   });
 }
 
